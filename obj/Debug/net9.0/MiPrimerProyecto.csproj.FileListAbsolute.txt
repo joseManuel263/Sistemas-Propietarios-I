@@ -1,0 +1,14 @@
+/home/hibi/Documents/snacks/C#/10mo cuatrimestre/propietarios/MiPrimerProyecto/obj/Debug/net9.0/MiPrimerProyecto.GeneratedMSBuildEditorConfig.editorconfig
+/home/hibi/Documents/snacks/C#/10mo cuatrimestre/propietarios/MiPrimerProyecto/obj/Debug/net9.0/MiPrimerProyecto.AssemblyInfoInputs.cache
+/home/hibi/Documents/snacks/C#/10mo cuatrimestre/propietarios/MiPrimerProyecto/obj/Debug/net9.0/MiPrimerProyecto.AssemblyInfo.cs
+/home/hibi/Documents/snacks/C#/10mo cuatrimestre/propietarios/MiPrimerProyecto/obj/Debug/net9.0/MiPrimerProyecto.csproj.CoreCompileInputs.cache
+/home/hibi/Documents/snacks/C#/10mo cuatrimestre/propietarios/MiPrimerProyecto/bin/Debug/net9.0/MiPrimerProyecto
+/home/hibi/Documents/snacks/C#/10mo cuatrimestre/propietarios/MiPrimerProyecto/bin/Debug/net9.0/MiPrimerProyecto.deps.json
+/home/hibi/Documents/snacks/C#/10mo cuatrimestre/propietarios/MiPrimerProyecto/bin/Debug/net9.0/MiPrimerProyecto.runtimeconfig.json
+/home/hibi/Documents/snacks/C#/10mo cuatrimestre/propietarios/MiPrimerProyecto/bin/Debug/net9.0/MiPrimerProyecto.dll
+/home/hibi/Documents/snacks/C#/10mo cuatrimestre/propietarios/MiPrimerProyecto/bin/Debug/net9.0/MiPrimerProyecto.pdb
+/home/hibi/Documents/snacks/C#/10mo cuatrimestre/propietarios/MiPrimerProyecto/obj/Debug/net9.0/MiPrimerProyecto.dll
+/home/hibi/Documents/snacks/C#/10mo cuatrimestre/propietarios/MiPrimerProyecto/obj/Debug/net9.0/refint/MiPrimerProyecto.dll
+/home/hibi/Documents/snacks/C#/10mo cuatrimestre/propietarios/MiPrimerProyecto/obj/Debug/net9.0/MiPrimerProyecto.pdb
+/home/hibi/Documents/snacks/C#/10mo cuatrimestre/propietarios/MiPrimerProyecto/obj/Debug/net9.0/MiPrimerProyecto.genruntimeconfig.cache
+/home/hibi/Documents/snacks/C#/10mo cuatrimestre/propietarios/MiPrimerProyecto/obj/Debug/net9.0/ref/MiPrimerProyecto.dll
