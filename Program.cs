@@ -1,6 +1,8 @@
 ﻿using MiPrimerProyecto;
 using System.Text.Json;
+using Newtonsoft.Json;
 
+/*
 var perro = new Perro("Zayu");
 var animal = new Animal("Cow");
 var pajaro = new Pajaro("Pajarraco");
@@ -100,3 +102,66 @@ Console.WriteLine($"Numeros mayores a 5: {string.Join(", ", mayores)}");
 // obtener la suma de todos
 var suma = numeros.Sum();
 Console.WriteLine($"La suma de todos {suma}");
+*/
+
+// Serialización, Lambda, LINQ
+
+// paso 1
+List<AlumnoTConCalificacion> alumnoConCalificacion = new List<AlumnoTConCalificacion>{};
+alumnoConCalificacion.Add(new AlumnoTConCalificacion { Nombre = "Jose", Edad = 21, Calificacion = 8.5 });
+alumnoConCalificacion.Add(new AlumnoTConCalificacion { Nombre = "Oscar", Edad = 22, Calificacion = 9.0 });
+alumnoConCalificacion.Add(new AlumnoTConCalificacion { Nombre = "Alexis", Edad = 20, Calificacion = 7.5 });
+alumnoConCalificacion.Add(new AlumnoTConCalificacion { Nombre = "Miguel", Edad = 23, Calificacion = 10.0 });
+alumnoConCalificacion.Add(new AlumnoTConCalificacion { Nombre = "Armani", Edad = 21, Calificacion = 6.5 });
+
+// paso 2
+List<string> alumnoConCalificacionJson = new List<string>();
+foreach (var alumno in alumnoConCalificacion)
+{
+    Console.WriteLine($"Alumno: {alumno.Nombre} - {alumno.Edad} - {alumno.Calificacion}");
+    alumnoConCalificacionJson.Add(JsonConvert.SerializeObject(alumno));
+    Console.WriteLine($"Alumno JSON: {alumnoConCalificacionJson.Last()}");
+}
+
+Console.WriteLine();
+
+// paso 3
+List<AlumnoTConCalificacion> alumnosDeserializados = new List<AlumnoTConCalificacion>();
+foreach (var alumnoJson in alumnoConCalificacionJson)
+{
+    var obj = JsonConvert.DeserializeObject<AlumnoTConCalificacion>(alumnoJson);
+    if (obj != null)
+    {
+        alumnosDeserializados.Add(obj);
+        Console.WriteLine($"Alumno Deserializado: {obj.Nombre} - {obj.Edad} - {obj.Calificacion}");
+    }
+}
+
+// paso 4
+Func<List<AlumnoTConCalificacion>, double> promedio = lista => lista.Sum(x => x.Calificacion) / lista.Count;
+Console.WriteLine($"\nEl promedio de calificaciones es: {promedio(alumnosDeserializados)}");
+
+Func<List<AlumnoTConCalificacion>, double> maximo = lista => lista.Max(x => x.Calificacion);
+Console.WriteLine($"La calificacion maxima es: {maximo(alumnosDeserializados)}");
+
+Func<List<AlumnoTConCalificacion>, double> minimo = lista => lista.Min(x => x.Calificacion);
+Console.WriteLine($"La calificacion minima es: {minimo(alumnosDeserializados)}");
+
+Func<List<AlumnoTConCalificacion>, double> sumaTotal = lista => lista.Sum(x => x.Calificacion);
+Console.WriteLine($"La suma total de calificaciones es: {sumaTotal(alumnosDeserializados)}");
+
+Func<List<AlumnoTConCalificacion>, int> totalAlumnos = lista => lista.Count;
+Console.WriteLine($"El total de alumnos es: {totalAlumnos(alumnosDeserializados)}");
+
+Func<List<AlumnoTConCalificacion>, double> promedioAprobados = lista => lista.Where(a => a.Calificacion >= 8.0).Sum(x => x.Calificacion) / lista.Where(a => a.Calificacion >= 8.0).Count();
+Console.WriteLine($"El promedio de calificaciones de los alumnos aprobados es: {promedioAprobados(alumnosDeserializados)}");
+
+Func<List<AlumnoTConCalificacion>, int> totalAprobados = lista => lista.Where(a => a.Calificacion >= 8.0).Count();
+Console.WriteLine($"El total de alumnos aprobados es: {totalAprobados(alumnosDeserializados)}");
+
+// paso 5
+var aprobados = alumnosDeserializados.Where(a => a.Calificacion >= 8.0);
+Console.WriteLine($"\nAlumnos aprobados: [{string.Join(", ", aprobados.Select(a => a.Nombre))}]");
+
+var ordenados = alumnosDeserializados.OrderBy(a => a.Nombre);
+Console.WriteLine($"Alumnos ordenados por nombre: [{string.Join(", ", ordenados.Select(a => a.Nombre))}]");

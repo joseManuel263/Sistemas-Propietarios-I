@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "R4NqmR2f1yg=",
+  "dgSpecHash": "0u7GSH2FLNQ=",
   "success": true,
   "projectFilePath": "/home/hibi/Documents/snacks/C#/10mo cuatrimestre/propietarios/MiPrimerProyecto/MiPrimerProyecto.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "/home/hibi/.nuget/packages/newtonsoft.json/13.0.4/newtonsoft.json.13.0.4.nupkg.sha512"
+  ],
   "logs": []
 }
